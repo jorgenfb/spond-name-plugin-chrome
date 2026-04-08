@@ -451,7 +451,7 @@
         <div class="snl-settings-actions">
           <button class="snl-btn" id="snl-set-all">Include All</button>
           <button class="snl-btn" id="snl-set-none">Exclude All</button>
-          <button class="snl-btn snl-btn-primary" id="snl-set-reset">Reset Progress</button>
+          <button class="snl-btn snl-btn-danger" id="snl-set-reset">Reset Progress</button>
         </div>
         <div class="snl-member-list" id="snl-member-list">
           ${allMembers

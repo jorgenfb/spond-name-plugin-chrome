@@ -225,6 +225,20 @@
   transform: translateY(-2px);
 }
 
+.snl-btn-danger {
+  background: #0f172a;
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.snl-btn-danger:hover {
+  background: #000000;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+}
+
 .snl-btn-large {
   padding: 14px 32px;
   font-size: 16px;
@@ -669,7 +683,7 @@
 }
 
 .snl-settings-desc {
-  color: var(--snl-text-secondary);
+  color: #ffffff;
   font-size: 14px;
   margin-bottom: 28px;
 }
