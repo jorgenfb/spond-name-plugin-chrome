@@ -16,7 +16,7 @@ To avoid having to rediscover the inner workings of Spond's UI, here is some cru
 1. **Content Script** — Scrapes member names and images from the Spond member list DOM.
 2. **Popup** — Provides a quick access button and a stats overview.
 3. **Game Overlay** — A full-screen overlay injected into the page containing the learning game modes.
-4. **Storage** — Uses Chrome storage (`chrome.storage.local`) to persist scraped data and learning progress.
+4. **Storage** — Uses Chrome storage (`chrome.storage.local`) with per-group records so member lists, hidden/included settings, and learning stats stay separate across groups.
 
 ### DOM Structure & Scraping Logic
 When scraping the member list on Spond, the following CSS selectors are used:

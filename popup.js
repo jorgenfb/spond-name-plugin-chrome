@@ -1,35 +1,16 @@
 // Spond Name Learner — Popup Script
 document.addEventListener('DOMContentLoaded', () => {
-  chrome.storage.local.get(
-    ['members', 'groupName', 'snl_memberStats'],
-    (data) => {
-      if (data.members && data.members.length > 0) {
-        document.getElementById('popup-empty').style.display = 'none';
-        document.getElementById('popup-stats').style.display = 'block';
+  window.SNL_storage.getCurrentGroupState().then(({ group }) => {
+    if (!group || !group.members.length) return;
 
-        // Group name
-        document.getElementById('popup-group').textContent =
-          data.groupName || 'Unknown Group';
+    const summary = window.SNL_storage.summarizeGroup(group);
 
-        // Member count
-        document.getElementById('stat-members').textContent =
-          data.members.length;
-
-        // Stats
-        const stats = data.snl_memberStats || {};
-        let totalShown = 0;
-        let totalCorrect = 0;
-        Object.values(stats).forEach((s) => {
-          totalShown += s.shown || 0;
-          totalCorrect += s.correct || 0;
-        });
-
-        document.getElementById('stat-attempts').textContent = totalShown;
-        document.getElementById('stat-accuracy').textContent =
-          totalShown > 0
-            ? Math.round((totalCorrect / totalShown) * 100) + '%'
-            : '—';
-      }
-    }
-  );
+    document.getElementById('popup-empty').style.display = 'none';
+    document.getElementById('popup-stats').style.display = 'block';
+    document.getElementById('popup-group').textContent = group.groupName || 'Unknown Group';
+    document.getElementById('stat-members').textContent = summary.members;
+    document.getElementById('stat-attempts').textContent = summary.attempts;
+    document.getElementById('stat-accuracy').textContent =
+      summary.accuracy !== null ? `${summary.accuracy}%` : '—';
+  });
 });

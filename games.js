@@ -10,6 +10,7 @@
   let confettiCanvas = null;
   let allMembers = [];
   let groupName = '';
+  let groupContext = null;
   let excludedIds = new Set();
   let memberStats = {}; // { memberId: { shown: 0, correct: 0, lastSeen: 0 } }
 
@@ -19,7 +20,13 @@
   /* ---- Public entry point ---- */
   window.SNL_launchOverlay = function (members, group) {
     allMembers = members;
-    groupName = group || 'Team';
+    if (group && typeof group === 'object') {
+      groupContext = window.SNL_storage.buildGroupContext(group);
+      groupName = groupContext.groupName;
+    } else {
+      groupContext = window.SNL_storage.buildGroupContext({ groupName: group || 'Team' });
+      groupName = groupContext.groupName;
+    }
     loadState().then(() => {
       buildOverlay();
       showHome();
@@ -29,19 +36,20 @@
   /* ---- Persistence ---- */
 
   async function loadState() {
-    return new Promise((resolve) => {
-      chrome.storage.local.get(['snl_excludedIds', 'snl_memberStats'], (d) => {
-        if (d.snl_excludedIds) excludedIds = new Set(d.snl_excludedIds);
-        if (d.snl_memberStats) memberStats = d.snl_memberStats;
-        resolve();
-      });
-    });
+    const state = await window.SNL_storage.getGroupState(groupContext);
+    groupContext = state.context;
+    groupName = state.group.groupName;
+    excludedIds = new Set(state.group.settings.excludedIds || []);
+    memberStats = state.group.stats.memberStats || {};
   }
 
   function saveState() {
-    chrome.storage.local.set({
-      snl_excludedIds: [...excludedIds],
-      snl_memberStats: memberStats,
+    window.SNL_storage.updateGroupState(groupContext, (group) => {
+      group.groupName = groupName;
+      group.members = allMembers;
+      group.settings.excludedIds = [...excludedIds];
+      group.stats.memberStats = memberStats;
+      return group;
     });
   }
 
@@ -232,7 +240,7 @@
               <input type="text" class="snl-text-input" id="snl-fc-input"
                      placeholder="Type the name…" autocomplete="off" autofocus />
               <div class="snl-hint" id="snl-fc-hint"></div>
-              <button class="snl-btn snl-btn-primary" id="snl-fc-submit">Check</button>
+              <button class="snl-btn snl-btn-white" id="snl-fc-submit">Check</button>
             </div>
           </div>
         </div>
@@ -371,6 +379,7 @@
         btn.addEventListener('click', () => {
           // Disable all buttons
           btns.forEach((b) => (b.disabled = true));
+          let revealDelayMs = 1000;
 
           if (btn.dataset.id === member.id) {
             // Correct
@@ -383,12 +392,13 @@
             btn.classList.add('snl-choice-wrong');
             wrong++;
             recordAnswer(member.id, false);
+            revealDelayMs = 1800;
             btns.forEach((b) => {
               if (b.dataset.id === member.id) b.classList.add('snl-choice-correct');
             });
           }
 
-          setTimeout(() => { idx++; render(); }, 1000);
+          setTimeout(() => { idx++; render(); }, revealDelayMs);
         });
       });
     }
@@ -400,7 +410,8 @@
   /* ---- Round Summary (flashcard / multiple choice) ---- */
 
   function showSummary(mode, correct, wrong, total, replayFn) {
-    const pct = Math.round((correct / total) * 100);
+    const totalAttempts = correct + wrong;
+    const pct = totalAttempts > 0 ? Math.round((correct / totalAttempts) * 100) : 0;
     const scoreClass = pct >= 70 ? 'snl-score-great' : pct >= 40 ? 'snl-score-ok' : 'snl-score-low';
     const emoji = pct === 100 ? '🏆' : pct >= 70 ? '🎉' : pct >= 40 ? '💪' : '📚';
 
@@ -420,7 +431,7 @@
           </div>
         </div>
         <div class="snl-summary-actions">
-          <button class="snl-btn snl-btn-primary snl-btn-large" id="snl-sum-again">Play Again</button>
+          <button class="snl-btn snl-btn-white snl-btn-large" id="snl-sum-again">Play Again</button>
           <button class="snl-btn snl-btn-large" id="snl-sum-home">Home</button>
         </div>
       </div>

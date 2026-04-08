@@ -126,20 +126,24 @@
     }
 
     const groupName = getGroupName();
+    const groupContext = window.SNL_storage.buildGroupContext({ groupName: groupName });
 
-    // Persist to storage
-    chrome.storage.local.set({
-      members: members,
-      groupName: groupName,
-      lastScraped: Date.now(),
-    });
-
-    // Launch the game overlay
-    if (typeof window.SNL_launchOverlay === 'function') {
-      window.SNL_launchOverlay(members, groupName);
-    } else {
-      showToast('Game module not loaded. Try refreshing the page.', 'error');
-    }
+    window.SNL_storage
+      .updateGroupState(groupContext, (group) => {
+        group.groupId = groupContext.groupId;
+        group.groupName = groupName;
+        group.members = members;
+        group.lastScraped = Date.now();
+        return group;
+      })
+      .then(() => {
+        // Launch the game overlay
+        if (typeof window.SNL_launchOverlay === 'function') {
+          window.SNL_launchOverlay(members, groupContext);
+        } else {
+          showToast('Game module not loaded. Try refreshing the page.', 'error');
+        }
+      });
   }
 
   /* ---- Toast notification ---- */

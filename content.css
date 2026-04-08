@@ -225,6 +225,20 @@
   transform: translateY(-2px);
 }
 
+.snl-btn-white {
+  background: #ffffff;
+  border-color: transparent;
+  color: var(--snl-accent);
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.snl-btn-white:hover {
+  background: #f8fafc;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
 .snl-btn-danger {
   background: #0f172a;
   border-color: transparent;
@@ -417,7 +431,7 @@
 
 .snl-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--snl-accent), #5eead4);
+  background: #ffffff;
   border-radius: 3px;
   transition: width 0.25s ease-out;
 }
@@ -514,7 +528,7 @@
 
 .snl-hint {
   font-size: 14px;
-  color: var(--snl-text-muted);
+  color: rgba(255, 255, 255, 0.9);
   min-height: 20px;
   transition: all 0.15s ease-out;
 }
@@ -528,11 +542,11 @@
 }
 
 .snl-answer-reveal.snl-correct-text {
-  color: var(--snl-success);
+  color: #ffffff;
 }
 
 .snl-answer-reveal.snl-wrong-text {
-  color: var(--snl-error);
+  color: #ffffff;
 }
 
 /* ---- Multiple Choice Game ---- */
@@ -575,16 +589,16 @@
 }
 
 .snl-choice-btn.snl-choice-correct {
-  background: rgba(34, 197, 94, 0.15);
-  border-color: var(--snl-success);
-  color: var(--snl-success);
-  box-shadow: 0 0 25px var(--snl-success-glow);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--snl-accent);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
 }
 
 .snl-choice-btn.snl-choice-wrong {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: var(--snl-error);
-  color: var(--snl-error);
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.5);
   animation: snl-shake 0.3s ease-in-out;
 }
 
@@ -607,32 +621,12 @@
   font-weight: 900;
   letter-spacing: -0.04em;
   margin-bottom: 8px;
-}
-
-.snl-summary-score.snl-score-great {
-  background: linear-gradient(135deg, var(--snl-success), #4ade80);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.snl-summary-score.snl-score-ok {
-  background: linear-gradient(135deg, var(--snl-amber), #fbbf24);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.snl-summary-score.snl-score-low {
-  background: linear-gradient(135deg, var(--snl-error), #f87171);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #ffffff;
 }
 
 .snl-summary-label {
   font-size: 18px;
-  color: var(--snl-text-secondary);
+  color: #ffffff;
   margin-bottom: 32px;
 }
 
@@ -652,12 +646,12 @@
   font-weight: 700;
 }
 
-.snl-summary-item-val.snl-val-correct { color: var(--snl-success); }
-.snl-summary-item-val.snl-val-wrong   { color: var(--snl-error); }
+.snl-summary-item-val.snl-val-correct { color: #ffffff; }
+.snl-summary-item-val.snl-val-wrong   { color: #ffffff; }
 
 .snl-summary-item-label {
   font-size: 13px;
-  color: var(--snl-text-muted);
+  color: rgba(255, 255, 255, 0.9);
   margin-top: 4px;
 }
 
