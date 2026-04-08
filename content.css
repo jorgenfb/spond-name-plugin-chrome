@@ -47,8 +47,8 @@
 .snl-fab-inner {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 22px;
+  gap: 0;
+  padding: 14px 18px;
   background: linear-gradient(135deg, #e92c5b, #d61a46);
   color: #fff;
   border-radius: 60px;
@@ -72,11 +72,6 @@
 
 #snl-fab:active .snl-fab-inner {
   transform: translateY(0) scale(0.98);
-}
-
-.snl-fab-icon {
-  font-size: 22px;
-  line-height: 1;
 }
 
 .snl-fab-badge {

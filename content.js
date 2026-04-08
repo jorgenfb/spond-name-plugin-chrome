@@ -108,7 +108,6 @@
     fab.id = 'snl-fab';
     fab.innerHTML = `
       <div class="snl-fab-inner">
-        <span class="snl-fab-icon">⚽</span>
         <span class="snl-fab-text">L\u00e6r navn</span>
       </div>
     `;
