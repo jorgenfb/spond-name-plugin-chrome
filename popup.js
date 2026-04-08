@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('popup-empty').style.display = 'none';
     document.getElementById('popup-stats').style.display = 'block';
-    document.getElementById('popup-group').textContent = group.groupName || 'Unknown Group';
+    document.getElementById('popup-group').textContent = group.groupName || 'Ukjent gruppe';
     document.getElementById('stat-members').textContent = summary.members;
     document.getElementById('stat-attempts').textContent = summary.attempts;
     document.getElementById('stat-accuracy').textContent =

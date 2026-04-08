@@ -24,7 +24,7 @@
       groupContext = window.SNL_storage.buildGroupContext(group);
       groupName = groupContext.groupName;
     } else {
-      groupContext = window.SNL_storage.buildGroupContext({ groupName: group || 'Team' });
+      groupContext = window.SNL_storage.buildGroupContext({ groupName: group || 'Lag' });
       groupName = groupContext.groupName;
     }
     loadState().then(() => {
@@ -81,8 +81,8 @@
         <div class="snl-header">
           <h1 class="snl-title">⚽ SpondFaces</h1>
           <div class="snl-header-actions">
-            <button class="snl-btn snl-btn-icon" id="snl-settings-btn" title="Settings"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="display:block;"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.43-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg></button>
-            <button class="snl-btn snl-btn-icon" id="snl-close-btn" title="Close"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="display:block;"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg></button>
+            <button class="snl-btn snl-btn-icon" id="snl-settings-btn" title="Innstillinger"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="display:block;"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.43-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg></button>
+            <button class="snl-btn snl-btn-icon" id="snl-close-btn" title="Lukk"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="display:block;"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/></svg></button>
           </div>
         </div>
         <div id="snl-content" class="snl-content"></div>
@@ -165,28 +165,28 @@
         <div class="snl-home-stats">
           <div class="snl-stat-badge">
             <span class="snl-stat-number">${active.length}</span>
-            <span class="snl-stat-label">Players</span>
+            <span class="snl-stat-label">Spillere</span>
           </div>
           <div class="snl-stat-badge">
             <span class="snl-stat-number">${accuracy}%</span>
-            <span class="snl-stat-label">Accuracy</span>
+            <span class="snl-stat-label">Treffsikkerhet</span>
           </div>
           <div class="snl-stat-badge">
             <span class="snl-stat-number">${totalShown}</span>
-            <span class="snl-stat-label">Attempts</span>
+            <span class="snl-stat-label">Fors\u00f8k</span>
           </div>
         </div>
 
         <div class="snl-mode-grid">
           <div class="snl-mode-card" data-mode="flashcard">
             <div class="snl-mode-icon">🎴</div>
-            <h3>Flashcard Quiz</h3>
-            <p>See a photo, type the name</p>
+            <h3>Bildequiz</h3>
+            <p>Se et bilde og skriv navnet</p>
           </div>
           <div class="snl-mode-card" data-mode="choice">
             <div class="snl-mode-icon">🎯</div>
-            <h3>Multiple Choice</h3>
-            <p>Pick the right name from 4 options</p>
+            <h3>Flervalg</h3>
+            <p>Velg riktig navn blant 4 alternativer</p>
           </div>
         </div>
       </div>
@@ -207,7 +207,7 @@
 
   function startFlashcard() {
     const active = getActive();
-    if (active.length < 2) return alert('Need at least 2 members with photos.');
+    if (active.length < 2) return alert('Du trenger minst 2 medlemmer med bilde.');
 
     const round = weightedPick(active, ROUND_SIZE);
     let idx = 0;
@@ -222,8 +222,8 @@
       content().innerHTML = `
         <div class="snl-game-area">
           <div class="snl-game-header">
-            <button class="snl-btn snl-btn-back" id="snl-fc-back"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="margin-right:2px; margin-left:-4px;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back</button>
-            <h2>Flashcard Quiz</h2>
+            <button class="snl-btn snl-btn-back" id="snl-fc-back"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="margin-right:2px; margin-left:-4px;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Tilbake</button>
+            <h2>Bildequiz</h2>
             <div class="snl-game-progress">
               <span>${idx + 1} / ${round.length}</span>
               <div class="snl-progress-bar">
@@ -234,13 +234,13 @@
 
           <div class="snl-flashcard-area">
             <div class="snl-photo-card" id="snl-fc-photo">
-              <img src="${member.imageUrl}" alt="Who is this?" />
+              <img src="${member.imageUrl}" alt="Hvem er dette?" />
             </div>
             <div class="snl-input-area">
               <input type="text" class="snl-text-input" id="snl-fc-input"
-                     placeholder="Type the name…" autocomplete="off" autofocus />
+                     placeholder="Skriv navnet..." autocomplete="off" autofocus />
               <div class="snl-hint" id="snl-fc-hint"></div>
-              <button class="snl-btn snl-btn-white" id="snl-fc-submit">Check</button>
+              <button class="snl-btn snl-btn-white" id="snl-fc-submit">Sjekk</button>
             </div>
           </div>
         </div>
@@ -308,7 +308,7 @@
           } else {
             // Give a hint
             const firstName = parts[0];
-            hint.textContent = `Hint: starts with "${firstName.charAt(0).toUpperCase()}" — ${firstName.length} letters`;
+            hint.textContent = `Hint: starter med "${firstName.charAt(0).toUpperCase()}" - ${firstName.length} bokstaver`;
             input.value = '';
             input.focus();
           }
@@ -328,7 +328,7 @@
 
   function startMultipleChoice() {
     const active = getActive();
-    if (active.length < 4) return alert('Need at least 4 members with photos.');
+    if (active.length < 4) return alert('Du trenger minst 4 medlemmer med bilde.');
 
     const round = weightedPick(active, ROUND_SIZE);
     let idx = 0;
@@ -346,8 +346,8 @@
       content().innerHTML = `
         <div class="snl-game-area">
           <div class="snl-game-header">
-            <button class="snl-btn snl-btn-back" id="snl-mc-back"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="margin-right:2px; margin-left:-4px;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back</button>
-            <h2>Multiple Choice</h2>
+            <button class="snl-btn snl-btn-back" id="snl-mc-back"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="margin-right:2px; margin-left:-4px;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Tilbake</button>
+            <h2>Flervalg</h2>
             <div class="snl-game-progress">
               <span>${idx + 1} / ${round.length}</span>
               <div class="snl-progress-bar">
@@ -358,7 +358,7 @@
 
           <div class="snl-choice-area">
             <div class="snl-photo-card">
-              <img src="${member.imageUrl}" alt="Who is this?" />
+              <img src="${member.imageUrl}" alt="Hvem er dette?" />
             </div>
             <div class="snl-choices-grid" id="snl-mc-options">
               ${options
@@ -419,20 +419,20 @@
       <div class="snl-summary">
         <div style="font-size:64px;margin-bottom:16px">${emoji}</div>
         <div class="snl-summary-score ${scoreClass}">${pct}%</div>
-        <div class="snl-summary-label">Round Complete</div>
+        <div class="snl-summary-label">Runden er ferdig</div>
         <div class="snl-summary-detail">
           <div class="snl-summary-item">
             <div class="snl-summary-item-val snl-val-correct">${correct}</div>
-            <div class="snl-summary-item-label">Correct</div>
+            <div class="snl-summary-item-label">Riktig</div>
           </div>
           <div class="snl-summary-item">
             <div class="snl-summary-item-val snl-val-wrong">${wrong}</div>
-            <div class="snl-summary-item-label">Wrong</div>
+            <div class="snl-summary-item-label">Feil</div>
           </div>
         </div>
         <div class="snl-summary-actions">
-          <button class="snl-btn snl-btn-white snl-btn-large" id="snl-sum-again">Play Again</button>
-          <button class="snl-btn snl-btn-large" id="snl-sum-home">Home</button>
+          <button class="snl-btn snl-btn-white snl-btn-large" id="snl-sum-again">Spill igjen</button>
+          <button class="snl-btn snl-btn-large" id="snl-sum-home">Hjem</button>
         </div>
       </div>
     `;
@@ -451,18 +451,18 @@
     content().innerHTML = `
       <div class="snl-settings">
         <div class="snl-game-header">
-          <button class="snl-btn snl-btn-back" id="snl-set-back"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="margin-right:2px; margin-left:-4px;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back</button>
-          <h2>Settings</h2>
+          <button class="snl-btn snl-btn-back" id="snl-set-back"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="margin-right:2px; margin-left:-4px;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Tilbake</button>
+          <h2>Innstillinger</h2>
           <div></div>
         </div>
         <p class="snl-settings-desc">
-          Toggle members on or off. Excluded members won't appear in games.<br>
-          Use this to exclude parents/guardians or focus on specific players.
+          Sl\u00e5 medlemmer av eller p\u00e5. Ekskluderte medlemmer vises ikke i spillene.<br>
+          Bruk dette for \u00e5 ekskludere foreldre/foresatte eller fokusere p\u00e5 bestemte spillere.
         </p>
         <div class="snl-settings-actions">
-          <button class="snl-btn" id="snl-set-all">Include All</button>
-          <button class="snl-btn" id="snl-set-none">Exclude All</button>
-          <button class="snl-btn snl-btn-danger" id="snl-set-reset">Reset Progress</button>
+          <button class="snl-btn" id="snl-set-all">Inkluder alle</button>
+          <button class="snl-btn" id="snl-set-none">Ekskluder alle</button>
+          <button class="snl-btn snl-btn-danger" id="snl-set-reset">Nullstill fremgang</button>
         </div>
         <div class="snl-member-list" id="snl-member-list">
           ${allMembers
@@ -521,7 +521,7 @@
 
     // Reset progress
     content().querySelector('#snl-set-reset').addEventListener('click', () => {
-      if (confirm('Reset all learning progress? This cannot be undone.')) {
+      if (confirm('Nullstille all l\u00e6ringsfremgang? Dette kan ikke angres.')) {
         memberStats = {};
         saveState();
         showSettings(); // refresh the view

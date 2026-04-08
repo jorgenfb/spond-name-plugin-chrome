@@ -72,7 +72,7 @@
   function buildGroupContext(input = {}) {
     const url = input.url || window.location.href;
     const groupId = input.groupId || extractGroupIdFromUrl(url);
-    const groupName = String(input.groupName || 'Team').trim() || 'Team';
+    const groupName = String(input.groupName || 'Lag').trim() || 'Lag';
     const groupKey = input.groupKey || buildGroupKey({ groupId, groupName, url });
 
     return { groupKey, groupId, groupName, url };
@@ -82,7 +82,7 @@
     return {
       groupKey: context.groupKey,
       groupId: context.groupId || null,
-      groupName: context.groupName || 'Team',
+      groupName: context.groupName || 'Lag',
       members: [],
       settings: {
         excludedIds: [],
@@ -172,7 +172,7 @@
     if (!Object.keys(groups).length && hasLegacyState(raw)) {
       const context = buildGroupContext({
         groupId: preferredContext && preferredContext.groupId,
-        groupName: (preferredContext && preferredContext.groupName) || raw.groupName || 'Team',
+        groupName: (preferredContext && preferredContext.groupName) || raw.groupName || 'Lag',
         url: preferredContext && preferredContext.url,
       });
 

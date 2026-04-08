@@ -1,25 +1,25 @@
-# SpondFaces Extension
+# SpondFaces-utvidelse
 
-## Purpose
+## Form&aring;l
 
-This project is a Chrome extension designed to help sports coaches and assistants quickly learn the names and faces of their team members.
+Dette prosjektet er en Chrome-utvidelse laget for &aring; hjelpe trenere og lagledere med raskt &aring; l&aelig;re navnene og ansiktene til lagmedlemmene sine.
 
-When joining a new team, it can be challenging to learn everyone's name quickly. [Spond](https://spond.com/) is a service used for managing sports teams and activities, providing a member list that often includes profile images. 
+N&aring;r man blir med i et nytt lag, kan det v&aelig;re krevende &aring; l&aelig;re alles navn raskt. [Spond](https://spond.com/) er en tjeneste for organisering av idrettslag og aktiviteter, og den viser ofte medlemslister med profilbilder.
 
-Instead of manually studying the team list, this extension leverages the names and images from the Spond member list directly within the browser. It provides interactive games—such as flashcards and multiple-choice quizzes—to make learning the names and faces of the players fun, easy, and effective.
+I stedet for &aring; studere laglisten manuelt, bruker denne utvidelsen navnene og bildene fra medlemslisten i Spond direkte i nettleseren. Den tilbyr interaktive spill, som bildequiz og flervalg, for &aring; gj&oslash;re det enklere og mer effektivt &aring; l&aelig;re spillernes navn og ansikter.
 
-## Technical Details
+## Tekniske detaljer
 
-To avoid having to rediscover the inner workings of Spond's UI, here is some crucial information concerning its page structure and extension architecture.
+For &aring; slippe &aring; m&aring;tte kartlegge hvordan brukergrensesnittet i Spond fungerer p&aring; nytt, er det samlet litt viktig informasjon om sidestrukturen og arkitekturen til utvidelsen her.
 
-### Extension Architecture
-1. **Content Script** — Scrapes member names and images from the Spond member list DOM.
-2. **Popup** — Provides a quick access button and a stats overview.
-3. **Game Overlay** — A full-screen overlay injected into the page containing the learning game modes.
-4. **Storage** — Uses Chrome storage (`chrome.storage.local`) with per-group records so member lists, hidden/included settings, and learning stats stay separate across groups.
+### Arkitektur for utvidelsen
+1. **Content script** - Henter medlemsnavn og bilder fra DOM-en i medlemslisten til Spond.
+2. **Popup** - Gir rask tilgang og viser en enkel statistikkoversikt.
+3. **Spill-overlay** - Et fullskjermsoverlegg som injiseres p&aring; siden og inneholder l&aelig;ringsspillene.
+4. **Lagring** - Bruker Chrome-lagring (`chrome.storage.local`) med egne poster per gruppe, slik at medlemslister, skjulte/inkluderte innstillinger og l&aelig;ringsstatistikk holdes adskilt mellom grupper.
 
-### DOM Structure & Scraping Logic
-When scraping the member list on Spond, the following CSS selectors are used:
-- **Member Names**: `div[name="person-name"]`
-- **Profile Images**: `.MuiAvatar-img` (extract the `src` attribute)
-- **Fallback for missing images**: `.MuiAvatar-root` (extract the text content which provides their initials)
+### DOM-struktur og scrape-logikk
+N&aring;r medlemslisten i Spond hentes ut, brukes disse CSS-selektorene:
+- **Medlemsnavn**: `div[name="person-name"]`
+- **Profilbilder**: `.MuiAvatar-img` (henter `src`-attributtet)
+- **Reservel&oslash;sning ved manglende bilder**: `.MuiAvatar-root` (henter tekstinnholdet, som gir initialene)

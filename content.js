@@ -94,7 +94,7 @@
       }
     }
 
-    return 'Team';
+    return 'Lag';
   }
 
   /* ---- Floating Action Button ---- */
@@ -109,7 +109,7 @@
     fab.innerHTML = `
       <div class="snl-fab-inner">
         <span class="snl-fab-icon">⚽</span>
-        <span class="snl-fab-text">Learn Names</span>
+        <span class="snl-fab-text">L\u00e6r navn</span>
       </div>
     `;
 
@@ -121,7 +121,7 @@
     const members = scrapeMembers();
 
     if (members.length === 0) {
-      showToast('No members with photos found. Make sure you\'re on a group members page.', 'error');
+      showToast('Fant ingen medlemmer med bilde. Kontroller at du er p\u00e5 en gruppes medlemsside.', 'error');
       return;
     }
 
@@ -141,7 +141,7 @@
         if (typeof window.SNL_launchOverlay === 'function') {
           window.SNL_launchOverlay(members, groupContext);
         } else {
-          showToast('Game module not loaded. Try refreshing the page.', 'error');
+          showToast('Spillmodulen er ikke lastet inn. Pr\u00f8v \u00e5 oppdatere siden.', 'error');
         }
       });
   }

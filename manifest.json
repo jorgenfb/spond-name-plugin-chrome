@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "SpondFaces",
   "version": "1.0.0",
-  "description": "Learn team member names and faces from Spond using interactive games",
+  "description": "L\u00e6r navn og ansikter til lagmedlemmer fra Spond med interaktive spill",
   "permissions": ["activeTab", "storage"],
   "action": {
     "default_popup": "popup.html",
