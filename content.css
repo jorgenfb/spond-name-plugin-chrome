@@ -1,0 +1,897 @@
+/* =========================================================
+   Spond Name Learner — Styles
+   Prefix: snl- to avoid conflicts with Spond's styles
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ---- Design Tokens ---- */
+:root {
+  --snl-bg-deep: #0a0e1a;
+  --snl-bg-surface: #111827;
+  --snl-glass: rgba(255, 255, 255, 0.04);
+  --snl-glass-border: rgba(255, 255, 255, 0.08);
+  --snl-glass-hover: rgba(255, 255, 255, 0.08);
+  --snl-accent: #14b8a6;
+  --snl-accent-glow: rgba(20, 184, 166, 0.3);
+  --snl-indigo: #6366f1;
+  --snl-indigo-glow: rgba(99, 102, 241, 0.3);
+  --snl-purple: #a855f7;
+  --snl-amber: #f59e0b;
+  --snl-success: #22c55e;
+  --snl-success-glow: rgba(34, 197, 94, 0.35);
+  --snl-error: #ef4444;
+  --snl-error-glow: rgba(239, 68, 68, 0.35);
+  --snl-text: #f1f5f9;
+  --snl-text-secondary: #94a3b8;
+  --snl-text-muted: #64748b;
+  --snl-radius: 16px;
+  --snl-radius-sm: 10px;
+  --snl-radius-xs: 6px;
+  --snl-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  --snl-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Floating Action Button ---- */
+#snl-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 999990;
+  cursor: pointer;
+  animation: snl-fabEntry 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: 1s;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.snl-fab-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  background: linear-gradient(135deg, #14b8a6, #0d9488);
+  color: #fff;
+  border-radius: 60px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow:
+    0 4px 15px rgba(20, 184, 166, 0.4),
+    0 0 40px rgba(20, 184, 166, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#snl-fab:hover .snl-fab-inner {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 8px 25px rgba(20, 184, 166, 0.5),
+    0 0 60px rgba(20, 184, 166, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+#snl-fab:active .snl-fab-inner {
+  transform: translateY(0) scale(0.98);
+}
+
+.snl-fab-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.snl-fab-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--snl-error);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
+}
+
+@keyframes snl-fabEntry {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---- Full-screen Overlay ---- */
+#snl-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: linear-gradient(160deg, #0a0e1a 0%, #111827 40%, #0f172a 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--snl-text);
+  overflow-y: auto;
+  animation: snl-overlayIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+#snl-overlay.snl-closing {
+  animation: snl-overlayOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes snl-overlayIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes snl-overlayOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.97); }
+}
+
+/* Subtle background pattern */
+#snl-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(20, 184, 166, 0.06), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(99, 102, 241, 0.06), transparent);
+  pointer-events: none;
+}
+
+.snl-container {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  min-height: 100vh;
+}
+
+/* ---- Header ---- */
+.snl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.snl-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--snl-accent) 0%, #5eead4 50%, var(--snl-indigo) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.snl-header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---- Buttons ---- */
+.snl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid var(--snl-glass-border);
+  border-radius: var(--snl-radius-sm);
+  background: var(--snl-glass);
+  color: var(--snl-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--snl-transition);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.snl-btn:hover {
+  background: var(--snl-glass-hover);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.snl-btn:active {
+  transform: translateY(0);
+}
+
+.snl-btn-icon {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.snl-btn-primary {
+  background: linear-gradient(135deg, var(--snl-accent), #0d9488);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 15px var(--snl-accent-glow);
+}
+
+.snl-btn-primary:hover {
+  box-shadow: 0 6px 25px var(--snl-accent-glow);
+  transform: translateY(-2px);
+}
+
+.snl-btn-large {
+  padding: 14px 32px;
+  font-size: 16px;
+  border-radius: var(--snl-radius);
+}
+
+.snl-btn-back {
+  background: transparent;
+  border: none;
+  color: var(--snl-text-secondary);
+  padding: 8px 12px;
+  font-size: 14px;
+  gap: 6px;
+}
+
+.snl-btn-back:hover {
+  color: var(--snl-text);
+  background: transparent;
+}
+
+/* ---- Home Screen ---- */
+.snl-home {
+  animation: snl-fadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes snl-fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.snl-home-stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.snl-stat-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 32px;
+  background: var(--snl-glass);
+  border: 1px solid var(--snl-glass-border);
+  border-radius: var(--snl-radius);
+  backdrop-filter: blur(12px);
+}
+
+.snl-stat-number {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--snl-accent), #5eead4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.snl-stat-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--snl-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---- Game Mode Cards ---- */
+.snl-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.snl-mode-card {
+  position: relative;
+  padding: 36px 24px;
+  background: var(--snl-glass);
+  border: 1px solid var(--snl-glass-border);
+  border-radius: var(--snl-radius);
+  backdrop-filter: blur(12px);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.snl-mode-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, transparent, rgba(20, 184, 166, 0.05));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.snl-mode-card:hover::before {
+  opacity: 1;
+}
+
+.snl-mode-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(20, 184, 166, 0.3);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 30px var(--snl-accent-glow);
+}
+
+.snl-mode-card:nth-child(2):hover {
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 30px var(--snl-indigo-glow);
+}
+
+.snl-mode-card:nth-child(3):hover {
+  border-color: rgba(168, 85, 247, 0.3);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(168, 85, 247, 0.25);
+}
+
+.snl-mode-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.snl-mode-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.snl-mode-card p {
+  font-size: 13px;
+  color: var(--snl-text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ---- Game Area (shared) ---- */
+.snl-game-area {
+  animation: snl-fadeUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.snl-game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.snl-game-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.snl-game-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--snl-text-secondary);
+}
+
+.snl-progress-bar {
+  width: 160px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.snl-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--snl-accent), #5eead4);
+  border-radius: 3px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Flashcard Game ---- */
+.snl-flashcard-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding-top: 16px;
+}
+
+.snl-photo-card {
+  width: 280px;
+  height: 280px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 3px solid var(--snl-glass-border);
+  box-shadow: var(--snl-shadow), 0 0 60px rgba(20, 184, 166, 0.08);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.snl-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.snl-photo-card.snl-correct {
+  border-color: var(--snl-success);
+  box-shadow: var(--snl-shadow), 0 0 40px var(--snl-success-glow);
+}
+
+.snl-photo-card.snl-wrong {
+  border-color: var(--snl-error);
+  box-shadow: var(--snl-shadow), 0 0 40px var(--snl-error-glow);
+  animation: snl-shake 0.5s ease;
+}
+
+@keyframes snl-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-12px); }
+  40% { transform: translateX(12px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+.snl-input-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.snl-text-input {
+  width: 100%;
+  padding: 16px 24px;
+  background: var(--snl-glass);
+  border: 2px solid var(--snl-glass-border);
+  border-radius: var(--snl-radius-sm);
+  color: var(--snl-text);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+  outline: none;
+  transition: all var(--snl-transition);
+  backdrop-filter: blur(8px);
+}
+
+.snl-text-input::placeholder {
+  color: var(--snl-text-muted);
+}
+
+.snl-text-input:focus {
+  border-color: var(--snl-accent);
+  box-shadow: 0 0 20px var(--snl-accent-glow);
+}
+
+.snl-text-input.snl-input-correct {
+  border-color: var(--snl-success);
+  box-shadow: 0 0 20px var(--snl-success-glow);
+}
+
+.snl-text-input.snl-input-wrong {
+  border-color: var(--snl-error);
+  box-shadow: 0 0 20px var(--snl-error-glow);
+}
+
+.snl-hint {
+  font-size: 14px;
+  color: var(--snl-text-muted);
+  min-height: 20px;
+  transition: all 0.3s ease;
+}
+
+.snl-answer-reveal {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  padding: 12px;
+  animation: snl-fadeUp 0.3s ease both;
+}
+
+.snl-answer-reveal.snl-correct-text {
+  color: var(--snl-success);
+}
+
+.snl-answer-reveal.snl-wrong-text {
+  color: var(--snl-error);
+}
+
+/* ---- Multiple Choice Game ---- */
+.snl-choice-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  padding-top: 16px;
+}
+
+.snl-choices-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.snl-choice-btn {
+  padding: 18px 24px;
+  background: var(--snl-glass);
+  border: 2px solid var(--snl-glass-border);
+  border-radius: var(--snl-radius-sm);
+  color: var(--snl-text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  backdrop-filter: blur(8px);
+  text-align: center;
+}
+
+.snl-choice-btn:hover:not(.snl-choice-correct):not(.snl-choice-wrong):not(:disabled) {
+  background: var(--snl-glass-hover);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.snl-choice-btn.snl-choice-correct {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: var(--snl-success);
+  color: var(--snl-success);
+  box-shadow: 0 0 25px var(--snl-success-glow);
+}
+
+.snl-choice-btn.snl-choice-wrong {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: var(--snl-error);
+  color: var(--snl-error);
+  animation: snl-shake 0.4s ease;
+}
+
+.snl-choice-btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* ---- Memory Match Game ---- */
+.snl-memory-area {
+  padding-top: 8px;
+}
+
+.snl-memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.snl-memory-card {
+  aspect-ratio: 3 / 4;
+  perspective: 800px;
+  cursor: pointer;
+}
+
+.snl-memory-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.snl-memory-card.snl-flipped .snl-memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.snl-memory-card-front,
+.snl-memory-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--snl-radius-sm);
+  border: 2px solid var(--snl-glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.snl-memory-card-front {
+  background: linear-gradient(145deg, rgba(20, 184, 166, 0.1), rgba(99, 102, 241, 0.1));
+  backdrop-filter: blur(8px);
+  font-size: 32px;
+}
+
+.snl-memory-card-front::after {
+  content: '?';
+  font-size: 36px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.15);
+}
+
+.snl-memory-card-back {
+  transform: rotateY(180deg);
+  background: var(--snl-bg-surface);
+}
+
+.snl-memory-card-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.snl-memory-card-back .snl-memory-name {
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  word-break: break-word;
+  line-height: 1.3;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.15));
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.snl-memory-card.snl-matched .snl-memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.snl-memory-card.snl-matched .snl-memory-card-back {
+  border-color: var(--snl-success);
+  box-shadow: 0 0 20px var(--snl-success-glow);
+}
+
+.snl-memory-card.snl-mismatched .snl-memory-card-back {
+  border-color: var(--snl-error);
+  box-shadow: 0 0 15px var(--snl-error-glow);
+}
+
+.snl-memory-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.snl-memory-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.snl-memory-stat-val {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--snl-accent);
+}
+
+.snl-memory-stat-label {
+  font-size: 12px;
+  color: var(--snl-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---- Round Summary ---- */
+.snl-summary {
+  text-align: center;
+  padding: 48px 24px;
+  animation: snl-fadeUp 0.5s ease both;
+}
+
+.snl-summary-score {
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
+}
+
+.snl-summary-score.snl-score-great {
+  background: linear-gradient(135deg, var(--snl-success), #4ade80);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.snl-summary-score.snl-score-ok {
+  background: linear-gradient(135deg, var(--snl-amber), #fbbf24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.snl-summary-score.snl-score-low {
+  background: linear-gradient(135deg, var(--snl-error), #f87171);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.snl-summary-label {
+  font-size: 18px;
+  color: var(--snl-text-secondary);
+  margin-bottom: 32px;
+}
+
+.snl-summary-detail {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.snl-summary-item {
+  text-align: center;
+}
+
+.snl-summary-item-val {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.snl-summary-item-val.snl-val-correct { color: var(--snl-success); }
+.snl-summary-item-val.snl-val-wrong   { color: var(--snl-error); }
+
+.snl-summary-item-label {
+  font-size: 13px;
+  color: var(--snl-text-muted);
+  margin-top: 4px;
+}
+
+.snl-summary-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ---- Settings Panel ---- */
+.snl-settings {
+  animation: snl-fadeUp 0.4s ease both;
+}
+
+.snl-settings h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.snl-settings-desc {
+  color: var(--snl-text-secondary);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.snl-member-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.snl-member-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--snl-glass);
+  border: 1px solid var(--snl-glass-border);
+  border-radius: var(--snl-radius-xs);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.snl-member-item:hover {
+  background: var(--snl-glass-hover);
+}
+
+.snl-member-item.snl-excluded {
+  opacity: 0.35;
+}
+
+.snl-member-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.snl-member-name {
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.snl-member-toggle {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--snl-glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  font-size: 12px;
+}
+
+.snl-member-item:not(.snl-excluded) .snl-member-toggle {
+  background: var(--snl-accent);
+  border-color: var(--snl-accent);
+  color: #fff;
+}
+
+.snl-settings-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* ---- Confetti Canvas ---- */
+#snl-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  pointer-events: none;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 700px) {
+  .snl-mode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .snl-memory-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .snl-photo-card {
+    width: 220px;
+    height: 220px;
+  }
+
+  .snl-choices-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .snl-container {
+    padding: 20px 16px 48px;
+  }
+}

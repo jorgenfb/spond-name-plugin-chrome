@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spond Name Learner</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <div class="popup-header">
+      <span class="popup-logo">⚽</span>
+      <div>
+        <h1>Name Learner</h1>
+        <p class="popup-version">for Spond</p>
+      </div>
+    </div>
+
+    <div class="popup-body" id="popup-body">
+      <div class="popup-empty" id="popup-empty">
+        <p>Navigate to a <strong>Spond group member list</strong> and click the <em>Learn Names</em> button to get started.</p>
+      </div>
+
+      <div class="popup-stats" id="popup-stats" style="display:none">
+        <div class="popup-group" id="popup-group"></div>
+        <div class="popup-stat-row">
+          <div class="popup-stat">
+            <span class="popup-stat-val" id="stat-members">0</span>
+            <span class="popup-stat-lbl">Members</span>
+          </div>
+          <div class="popup-stat">
+            <span class="popup-stat-val" id="stat-attempts">0</span>
+            <span class="popup-stat-lbl">Attempts</span>
+          </div>
+          <div class="popup-stat">
+            <span class="popup-stat-val" id="stat-accuracy">—</span>
+            <span class="popup-stat-lbl">Accuracy</span>
+          </div>
+        </div>
+        <p class="popup-hint">Click <strong>Learn Names</strong> on the Spond page to play!</p>
+      </div>
+    </div>
+
+    <div class="popup-footer">
+      <span>v1.0</span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
