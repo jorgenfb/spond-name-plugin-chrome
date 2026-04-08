@@ -29,7 +29,7 @@
   --snl-radius-sm: 10px;
   --snl-radius-xs: 6px;
   --snl-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  --snl-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --snl-transition: 0.15s ease-out;
 }
 
 /* ---- Floating Action Button ---- */
@@ -39,7 +39,7 @@
   right: 28px;
   z-index: 999990;
   cursor: pointer;
-  animation: snl-fabEntry 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: snl-fabEntry 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   animation-delay: 1s;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -59,7 +59,7 @@
     0 4px 15px rgba(233, 44, 91, 0.4),
     0 0 40px rgba(233, 44, 91, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.15s ease-out;
 }
 
 #snl-fab:hover .snl-fab-inner {
@@ -117,11 +117,11 @@
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--snl-text);
   overflow-y: auto;
-  animation: snl-overlayIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: snl-overlayIn 0.25s ease-out both;
 }
 
 #snl-overlay.snl-closing {
-  animation: snl-overlayOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: snl-overlayOut 0.15s ease-in both;
 }
 
 @keyframes snl-overlayIn {
@@ -261,7 +261,7 @@
 
 /* ---- Home Screen ---- */
 .snl-home {
-  animation: snl-fadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: snl-fadeUp 0.25s ease-out both;
 }
 
 @keyframes snl-fadeUp {
@@ -321,7 +321,7 @@
   backdrop-filter: blur(12px);
   text-align: center;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s ease-out;
   overflow: hidden;
 }
 
@@ -332,7 +332,7 @@
   border-radius: inherit;
   background: linear-gradient(135deg, transparent, rgba(20, 184, 166, 0.05));
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.2s ease-out;
 }
 
 .snl-mode-card:hover::before {
@@ -383,7 +383,7 @@
 
 /* ---- Game Area (shared) ---- */
 .snl-game-area {
-  animation: snl-fadeUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: snl-fadeUp 0.25s ease-out both;
 }
 
 .snl-game-header {
@@ -419,7 +419,7 @@
   height: 100%;
   background: linear-gradient(90deg, var(--snl-accent), #5eead4);
   border-radius: 3px;
-  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 0.25s ease-out;
 }
 
 /* ---- Flashcard Game ---- */
@@ -438,7 +438,7 @@
   overflow: hidden;
   border: 3px solid var(--snl-glass-border);
   box-shadow: var(--snl-shadow), 0 0 60px rgba(20, 184, 166, 0.08);
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s ease-out;
   position: relative;
 }
 
@@ -457,7 +457,7 @@
 .snl-photo-card.snl-wrong {
   border-color: var(--snl-error);
   box-shadow: var(--snl-shadow), 0 0 40px var(--snl-error-glow);
-  animation: snl-shake 0.5s ease;
+  animation: snl-shake 0.3s ease-in-out;
 }
 
 @keyframes snl-shake {
@@ -516,7 +516,7 @@
   font-size: 14px;
   color: var(--snl-text-muted);
   min-height: 20px;
-  transition: all 0.3s ease;
+  transition: all 0.15s ease-out;
 }
 
 .snl-answer-reveal {
@@ -524,7 +524,7 @@
   font-weight: 700;
   text-align: center;
   padding: 12px;
-  animation: snl-fadeUp 0.3s ease both;
+  animation: snl-fadeUp 0.2s ease-out both;
 }
 
 .snl-answer-reveal.snl-correct-text {
@@ -562,7 +562,7 @@
   font-size: 16px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.15s ease-out;
   outline: none;
   backdrop-filter: blur(8px);
   text-align: center;
@@ -585,7 +585,7 @@
   background: rgba(239, 68, 68, 0.12);
   border-color: var(--snl-error);
   color: var(--snl-error);
-  animation: snl-shake 0.4s ease;
+  animation: snl-shake 0.3s ease-in-out;
 }
 
 .snl-choice-btn:disabled {
@@ -599,7 +599,7 @@
 .snl-summary {
   text-align: center;
   padding: 48px 24px;
-  animation: snl-fadeUp 0.5s ease both;
+  animation: snl-fadeUp 0.3s ease-out both;
 }
 
 .snl-summary-score {
@@ -670,7 +670,7 @@
 
 /* ---- Settings Panel ---- */
 .snl-settings {
-  animation: snl-fadeUp 0.4s ease both;
+  animation: snl-fadeUp 0.25s ease-out both;
 }
 
 .snl-settings h2 {

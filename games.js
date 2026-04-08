@@ -95,7 +95,7 @@
       overlay.remove();
       overlay = null;
       if (confettiCanvas) { confettiCanvas.remove(); confettiCanvas = null; }
-    }, 350);
+    }, 200);
   }
 
   function content() {
@@ -276,7 +276,7 @@
           content().querySelector('.snl-input-area').appendChild(reveal);
 
           spawnConfetti();
-          setTimeout(() => { idx++; render(); }, 1500);
+          setTimeout(() => { idx++; render(); }, 1000);
         } else {
           attempts++;
           wrong++;
@@ -286,7 +286,7 @@
           setTimeout(() => {
             photo.classList.remove('snl-wrong');
             input.classList.remove('snl-input-wrong');
-          }, 500);
+          }, 300);
 
           if (attempts >= 2) {
             // Reveal correct answer
@@ -296,7 +296,7 @@
             reveal.className = 'snl-answer-reveal snl-wrong-text';
             reveal.textContent = `✗ ${member.name}`;
             content().querySelector('.snl-input-area').appendChild(reveal);
-            setTimeout(() => { idx++; render(); }, 2000);
+            setTimeout(() => { idx++; render(); }, 1200);
           } else {
             // Give a hint
             const firstName = parts[0];
@@ -388,7 +388,7 @@
             });
           }
 
-          setTimeout(() => { idx++; render(); }, 1400);
+          setTimeout(() => { idx++; render(); }, 1000);
         });
       });
     }
