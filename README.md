@@ -1,4 +1,4 @@
-# SpondFaces-utvidelse
+# Navnelek-utvidelse
 
 ## Form&aring;l
 
