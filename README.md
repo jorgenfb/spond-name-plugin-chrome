@@ -1,4 +1,4 @@
-# Spond Name Learning Extension
+# SpondFaces Extension
 
 ## Purpose
 
@@ -6,7 +6,7 @@ This project is a Chrome extension designed to help sports coaches and assistant
 
 When joining a new team, it can be challenging to learn everyone's name quickly. [Spond](https://spond.com/) is a service used for managing sports teams and activities, providing a member list that often includes profile images. 
 
-Instead of manually studying the team list, this extension leverages the names and images from the Spond member list directly within the browser. It provides interactive games—such as flashcards or memory card games—to make learning the names and faces of the players fun, easy, and effective.
+Instead of manually studying the team list, this extension leverages the names and images from the Spond member list directly within the browser. It provides interactive games—such as flashcards and multiple-choice quizzes—to make learning the names and faces of the players fun, easy, and effective.
 
 ## Technical Details
 

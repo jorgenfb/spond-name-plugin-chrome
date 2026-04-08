@@ -9,14 +9,14 @@
 :root {
   --snl-bg-deep: #0a0e1a;
   --snl-bg-surface: #111827;
-  --snl-glass: rgba(255, 255, 255, 0.04);
-  --snl-glass-border: rgba(255, 255, 255, 0.08);
-  --snl-glass-hover: rgba(255, 255, 255, 0.08);
-  --snl-accent: #14b8a6;
-  --snl-accent-glow: rgba(20, 184, 166, 0.3);
-  --snl-indigo: #6366f1;
-  --snl-indigo-glow: rgba(99, 102, 241, 0.3);
-  --snl-purple: #a855f7;
+  --snl-glass: rgba(15, 23, 42, 0.7);
+  --snl-glass-border: rgba(255, 255, 255, 0.15);
+  --snl-glass-hover: rgba(15, 23, 42, 0.85);
+  --snl-accent: #e92c5b;
+  --snl-accent-glow: rgba(233, 44, 91, 0.4);
+  --snl-indigo: #f7754b;
+  --snl-indigo-glow: rgba(247, 117, 75, 0.4);
+  --snl-purple: #e32354;
   --snl-amber: #f59e0b;
   --snl-success: #22c55e;
   --snl-success-glow: rgba(34, 197, 94, 0.35);
@@ -49,15 +49,15 @@
   align-items: center;
   gap: 10px;
   padding: 14px 22px;
-  background: linear-gradient(135deg, #14b8a6, #0d9488);
+  background: linear-gradient(135deg, #e92c5b, #d61a46);
   color: #fff;
   border-radius: 60px;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
   box-shadow:
-    0 4px 15px rgba(20, 184, 166, 0.4),
-    0 0 40px rgba(20, 184, 166, 0.15),
+    0 4px 15px rgba(233, 44, 91, 0.4),
+    0 0 40px rgba(233, 44, 91, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -65,8 +65,8 @@
 #snl-fab:hover .snl-fab-inner {
   transform: translateY(-2px) scale(1.03);
   box-shadow:
-    0 8px 25px rgba(20, 184, 166, 0.5),
-    0 0 60px rgba(20, 184, 166, 0.2),
+    0 8px 25px rgba(233, 44, 91, 0.5),
+    0 0 60px rgba(233, 44, 91, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
@@ -113,7 +113,7 @@
   position: fixed;
   inset: 0;
   z-index: 999999;
-  background: linear-gradient(160deg, #0a0e1a 0%, #111827 40%, #0f172a 100%);
+  background: linear-gradient(160deg, #e62054 0%, #f7754b 100%);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--snl-text);
   overflow-y: auto;
@@ -139,8 +139,8 @@
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(20, 184, 166, 0.06), transparent),
-    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(99, 102, 241, 0.06), transparent);
+    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(255, 255, 255, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255, 255, 255, 0.05), transparent);
   pointer-events: none;
 }
 
@@ -164,10 +164,7 @@
   font-size: 28px;
   font-weight: 800;
   letter-spacing: -0.03em;
-  background: linear-gradient(135deg, var(--snl-accent) 0%, #5eead4 50%, var(--snl-indigo) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #ffffff;
   margin: 0;
 }
 
@@ -194,6 +191,7 @@
   transition: all var(--snl-transition);
   outline: none;
   -webkit-appearance: none;
+  appearance: none;
 }
 
 .snl-btn:hover {
@@ -215,7 +213,7 @@
 }
 
 .snl-btn-primary {
-  background: linear-gradient(135deg, var(--snl-accent), #0d9488);
+  background: linear-gradient(135deg, var(--snl-accent), #d61a46);
   border-color: transparent;
   color: #fff;
   font-weight: 600;
@@ -236,7 +234,7 @@
 .snl-btn-back {
   background: transparent;
   border: none;
-  color: var(--snl-text-secondary);
+  color: #ffffff;
   padding: 8px 12px;
   font-size: 14px;
   gap: 6px;
@@ -297,8 +295,10 @@
 /* ---- Game Mode Cards ---- */
 .snl-mode-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
 .snl-mode-card {
@@ -393,7 +393,7 @@
   align-items: center;
   gap: 12px;
   font-size: 14px;
-  color: var(--snl-text-secondary);
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .snl-progress-bar {
@@ -582,125 +582,7 @@
   opacity: 0.5;
 }
 
-/* ---- Memory Match Game ---- */
-.snl-memory-area {
-  padding-top: 8px;
-}
 
-.snl-memory-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  max-width: 700px;
-  margin: 0 auto;
-}
-
-.snl-memory-card {
-  aspect-ratio: 3 / 4;
-  perspective: 800px;
-  cursor: pointer;
-}
-
-.snl-memory-card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-style: preserve-3d;
-}
-
-.snl-memory-card.snl-flipped .snl-memory-card-inner {
-  transform: rotateY(180deg);
-}
-
-.snl-memory-card-front,
-.snl-memory-card-back {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  border-radius: var(--snl-radius-sm);
-  border: 2px solid var(--snl-glass-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.snl-memory-card-front {
-  background: linear-gradient(145deg, rgba(20, 184, 166, 0.1), rgba(99, 102, 241, 0.1));
-  backdrop-filter: blur(8px);
-  font-size: 32px;
-}
-
-.snl-memory-card-front::after {
-  content: '?';
-  font-size: 36px;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.15);
-}
-
-.snl-memory-card-back {
-  transform: rotateY(180deg);
-  background: var(--snl-bg-surface);
-}
-
-.snl-memory-card-back img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.snl-memory-card-back .snl-memory-name {
-  padding: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  text-align: center;
-  word-break: break-word;
-  line-height: 1.3;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.15));
-  border: 1px solid rgba(99, 102, 241, 0.2);
-}
-
-.snl-memory-card.snl-matched .snl-memory-card-inner {
-  transform: rotateY(180deg);
-}
-
-.snl-memory-card.snl-matched .snl-memory-card-back {
-  border-color: var(--snl-success);
-  box-shadow: 0 0 20px var(--snl-success-glow);
-}
-
-.snl-memory-card.snl-mismatched .snl-memory-card-back {
-  border-color: var(--snl-error);
-  box-shadow: 0 0 15px var(--snl-error-glow);
-}
-
-.snl-memory-stats {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  margin-bottom: 24px;
-}
-
-.snl-memory-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.snl-memory-stat-val {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--snl-accent);
-}
-
-.snl-memory-stat-label {
-  font-size: 12px;
-  color: var(--snl-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
 
 /* ---- Round Summary ---- */
 .snl-summary {
@@ -877,10 +759,6 @@
     grid-template-columns: 1fr;
   }
 
-  .snl-memory-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
 
   .snl-photo-card {
     width: 220px;

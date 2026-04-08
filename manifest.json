@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Spond Name Learner",
+  "name": "SpondFaces",
   "version": "1.0.0",
   "description": "Learn team member names and faces from Spond using interactive games",
   "permissions": ["activeTab", "storage"],

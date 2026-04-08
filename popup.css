@@ -33,7 +33,7 @@ body {
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #14b8a6, #6366f1);
+  background: linear-gradient(135deg, #f43f5e, #f97316);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -62,11 +62,11 @@ body {
 .popup-group {
   font-size: 14px;
   font-weight: 600;
-  color: #14b8a6;
+  color: #f43f5e;
   margin-bottom: 16px;
   padding: 8px 12px;
-  background: rgba(20, 184, 166, 0.08);
-  border: 1px solid rgba(20, 184, 166, 0.15);
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.15);
   border-radius: 8px;
 }
 
@@ -111,7 +111,7 @@ body {
 }
 
 .popup-hint strong {
-  color: #14b8a6;
+  color: #f43f5e;
 }
 
 .popup-footer {
