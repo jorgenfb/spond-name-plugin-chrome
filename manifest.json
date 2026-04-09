@@ -3,7 +3,7 @@
   "name": "Navnelek",
   "version": "1.0.0",
   "description": "L\u00e6r navn og ansikter til lagmedlemmer fra Spond med interaktive spill",
-  "permissions": ["activeTab", "storage"],
+  "permissions": ["storage"],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
