@@ -23,3 +23,26 @@ N&aring;r medlemslisten i Spond hentes ut, brukes disse CSS-selektorene:
 - **Medlemsnavn**: `div[name="person-name"]`
 - **Profilbilder**: `.MuiAvatar-img` (henter `src`-attributtet)
 - **Reservel&oslash;sning ved manglende bilder**: `.MuiAvatar-root` (henter tekstinnholdet, som gir initialene)
+
+## Pakking for Chrome Web Store
+
+Utvidelsen har ingen byggetranspilering, s&aring; publiseringspakken kan lages direkte fra kildefilene.
+
+Kj&oslash;r denne kommandoen fra prosjektroten:
+
+```bash
+./scripts/package-extension.sh
+```
+
+Skriptet gj&oslash;r f&oslash;lgende:
+- verifiserer at n&oslash;dvendige filer finnes
+- leser versjonsnummeret fra `manifest.json`
+- oppretter en ren zip-fil i `dist/`
+
+Eksempel p&aring; resultat:
+
+```text
+dist/spond-name-plugin-chrome-1.0.0.zip
+```
+
+Dette er filen som kan lastes opp til Chrome Web Store.
